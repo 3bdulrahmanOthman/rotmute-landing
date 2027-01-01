@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JsonLd from "../../components/seo/JsonLd.astro";
+import {
+  buildBreadcrumbSchema,
+  buildWebPageSchema,
+  type JsonLdSchema,
+} from "../../components/seo/jsonld";
+import PrivacyContent from "../../components/sections/PrivacyContent.astro";
+import { getDictionary, type Locale } from "../../i18n";
+
+const locale: Locale = "ar";
+const dict = getDictionary(locale);
+const site = Astro.site ?? new URL("https://rotmute.example");
+
+const structuredData: JsonLdSchema[] = [
+  buildWebPageSchema(
+    site,
+    { path: "/ar/privacy", title: dict.meta.privacy.title, description: dict.meta.privacy.description },
+    locale,
+  ),
+  buildBreadcrumbSchema(site, [
+    { name: dict.common.home, path: "/ar" },
+    { name: dict.privacy.pageTitle, path: "/ar/privacy" },
+  ]),
+];
+---
+
+<BaseLayout
+  title={dict.meta.privacy.title}
+  description={dict.meta.privacy.description}
+  headerVariant="light"
+  locale={locale}
+>
+  <JsonLd slot="jsonld" schema={structuredData} />
+  <PrivacyContent locale={locale} />
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import { getDictionary, getLocaleFromPath, type Locale } from "../../i18n";
+import MockupIsland from "../mockup/MockupIsland";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const { locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+---
+
+<section
+  id="how-it-works"
+  class="scroll-mt-6 bg-dark px-gutter py-section text-dark-foreground lg:px-gutter-lg lg:py-section-lg"
+>
+  <div class="mx-auto w-full max-w-page">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-7">
+        <h2
+          class="max-w-[13ch] text-balance text-[48px] font-bold leading-[1.06] tracking-[-0.055em] text-dark-foreground lg:text-[76px]"
+        >
+          {dict.howItWorks.heading}
+        </h2>
+      </div>
+      <div class="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
+        <p class="max-w-[42ch] text-pretty text-[18px] leading-relaxed text-dark-muted lg:text-end lg:text-[20px]">
+          {dict.howItWorks.body}
+        </p>
+        <p class="max-w-[44ch] text-[14px] leading-relaxed text-dark-muted lg:text-end">
+          {dict.howItWorks.previewNote}
+        </p>
+      </div>
+    </div>
+
+    <MockupIsland client:visible locale={locale} />
+
+    <ol class="mt-14 grid gap-x-8 gap-y-10 lg:mt-20 lg:grid-cols-4">
+      {
+        dict.howItWorks.steps.map((step, index) => (
+          <li class="border-t border-dark-line pt-5">
+            <span class="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-lilac">
+              {dict.howItWorks.stepLabel} {index + 1}
+            </span>
+            <h3 class="mt-2 text-[20px] font-bold leading-tight text-dark-foreground">{step.name}</h3>
+            <p class="mt-2.5 max-w-[34ch] text-[16px] leading-[1.65] text-dark-muted">{step.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+{
+	"version": 1,
+	"type": "vetta-design",
+	"canvas": {
+		"zoom": 0.16529888822158648,
+		"x": 806.0663557589472,
+		"y": 739.2459412084424
+	},
+	"frames": [
+		{
+			"id": "hero",
+			"file": "frames/hero.tsx",
+			"x": 0,
+			"y": 0,
+			"width": 1440,
+			"height": 2400,
+			"title": "Hero",
+			"meta": {
+				"width": 1440,
+				"height": 2400,
+				"title": "Hero"
+			}
+		}
+	],
+	"defaultFrameSize": {
+		"width": 1440,
+		"height": 2400
+	},
+	"interactionMode": "desktop"
+}

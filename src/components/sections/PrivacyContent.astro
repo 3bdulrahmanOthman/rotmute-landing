@@ -1,0 +1,176 @@
+---
+import { SITE_EMAIL } from "../../data/site";
+import { getDictionary, type Locale } from "../../i18n";
+import LegalSection from "./LegalSection.astro";
+import LegalShell from "./LegalShell.astro";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const p = dict.privacy;
+const s = p.sections;
+---
+
+<LegalShell title={p.pageTitle} intro={p.intro} toc={p.toc} locale={locale}>
+  <LegalSection id="short-version" title={s.shortVersion.title}>
+    <ul class="flex list-disc flex-col gap-2 ps-5 marker:text-primary">
+      {s.shortVersion.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </LegalSection>
+
+  <LegalSection id="scope" title={s.scope.title}>
+    <p>{s.scope.p1}</p>
+    <p>
+      {s.scope.p2Prefix}{" "}
+      <a
+        href={`mailto:${SITE_EMAIL}`}
+        dir="ltr"
+        class="inline-block font-semibold text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary"
+      >
+        {SITE_EMAIL}
+      </a>
+      {s.scope.p2Suffix}
+    </p>
+  </LegalSection>
+
+  <LegalSection id="stored-data" title={s.storedData.title}>
+    <p>{s.storedData.p1}</p>
+
+    <div class="hidden lg:block">
+      <table class="w-full border-collapse border-t-2 border-surface-foreground text-start">
+        <thead>
+          <tr class="border-b border-line-strong">
+            <th scope="col" class="w-[27%] px-4 py-3 text-[14px] font-bold text-muted">
+              {p.tableHeaders.data}
+            </th>
+            <th scope="col" class="w-[19%] px-4 py-3 text-[14px] font-bold text-muted">
+              {p.tableHeaders.why}
+            </th>
+            <th scope="col" class="w-[27%] px-4 py-3 text-[14px] font-bold text-muted">
+              {p.tableHeaders.where}
+            </th>
+            <th scope="col" class="w-[27%] px-4 py-3 text-[14px] font-bold text-muted">
+              {p.tableHeaders.lifetime}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            p.storedData.map((row) => (
+              <tr class="border-b border-line align-top last:border-b-0">
+                <td class="px-4 py-4 text-[14px] font-semibold leading-[1.6] text-surface-foreground">{row.data}</td>
+                <td class="px-4 py-4 text-[14px] leading-[1.6] text-muted">{row.why}</td>
+                <td class="px-4 py-4 text-[14px] leading-[1.6] text-muted">{row.where}</td>
+                <td class="px-4 py-4 text-[14px] leading-[1.6] text-muted">{row.lifetime}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex flex-col gap-4 lg:hidden">
+      {
+        p.storedData.map((row) => (
+          <div class="border-t border-line-strong pt-4">
+            <h3 class="text-[16px] font-bold leading-snug">{row.data}</h3>
+            <dl class="mt-2 flex flex-col gap-2 text-[15px] leading-[1.65]">
+              <div>
+                <dt class="font-semibold text-surface-foreground">{p.tableHeaders.why}</dt>
+                <dd class="text-muted">{row.why}</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-surface-foreground">{p.tableHeaders.where}</dt>
+                <dd class="text-muted">{row.where}</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-surface-foreground">{p.tableHeaders.lifetime}</dt>
+                <dd class="text-muted">{row.lifetime}</dd>
+              </div>
+            </dl>
+          </div>
+        ))
+      }
+    </div>
+
+    <p>{s.storedData.p2}</p>
+  </LegalSection>
+
+  <LegalSection id="permissions" title={s.permissions.title}>
+    <ul class="flex list-disc flex-col gap-2 ps-5 marker:text-primary">
+      <li>
+        <strong class="font-semibold">{s.permissions.chromeLabel}</strong> {s.permissions.chromeBefore}{" "}
+        <code dir="ltr" class="inline-block rounded bg-panel px-1.5 py-0.5 font-mono text-[14px]">sidePanel</code>{" "}
+        {s.permissions.chromeAfter}
+      </li>
+      <li>
+        <strong class="font-semibold">{s.permissions.firefoxLabel}</strong> {s.permissions.firefoxBefore}{" "}
+        <code dir="ltr" class="inline-block rounded bg-panel px-1.5 py-0.5 font-mono text-[14px]">sidebar_action</code>{" "}
+        {s.permissions.firefoxMiddle}{" "}
+        <code dir="ltr" class="inline-block rounded bg-panel px-1.5 py-0.5 font-mono text-[14px]">
+          data_collection_permissions: none
+        </code>
+        {s.permissions.firefoxAfter}
+      </li>
+      <li>
+        <strong class="font-semibold">{s.permissions.feedLabel}</strong> {s.permissions.feedBody}
+      </li>
+      <li>
+        <strong class="font-semibold">{s.permissions.networkLabel}</strong> {s.permissions.networkBody}
+      </li>
+    </ul>
+  </LegalSection>
+
+  <LegalSection id="not-collected" title={s.notCollected.title}>
+    <ul class="flex list-disc flex-col gap-2 ps-5 marker:text-primary">
+      {s.notCollected.items.map((item) => <li>{item}</li>)}
+    </ul>
+  </LegalSection>
+
+  <LegalSection id="sharing" title={s.sharing.title}>
+    <p>{s.sharing.p1}</p>
+    <p>{s.sharing.p2}</p>
+  </LegalSection>
+
+  <LegalSection id="retention" title={s.retention.title}>
+    <p>
+      {s.retention.p1Before} <strong class="font-semibold">{s.retention.p1ClearAll}</strong>
+      {s.retention.p1Middle} <strong class="font-semibold">{s.retention.p1ConfirmClear}</strong>{" "}
+      {s.retention.p1After}
+    </p>
+    <p>{s.retention.p2}</p>
+  </LegalSection>
+
+  <LegalSection id="choices" title={s.choices.title}>
+    <p>{s.choices.p1}</p>
+  </LegalSection>
+
+  <LegalSection id="website" title={s.website.title}>
+    <p>{s.website.p1}</p>
+    <p>{s.website.p2}</p>
+  </LegalSection>
+
+  <LegalSection id="changes" title={s.changes.title}>
+    <p>
+      {s.changes.p1Before} <strong class="font-semibold">{dict.meta.legalEffectiveDate}</strong>
+      {s.changes.p1After}
+    </p>
+  </LegalSection>
+
+  <LegalSection id="contact" title={s.contact.title}>
+    <p>
+      {s.contact.p1Before}{" "}
+      <a
+        href={`mailto:${SITE_EMAIL}`}
+        dir="ltr"
+        class="inline-block font-semibold text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary"
+      >
+        {SITE_EMAIL}
+      </a>
+      {s.contact.p1After}
+    </p>
+  </LegalSection>
+</LegalShell>

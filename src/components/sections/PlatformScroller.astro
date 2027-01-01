@@ -1,0 +1,103 @@
+---
+import { getDictionary, getLocaleFromPath, type Locale } from "../../i18n";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const { locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+---
+
+<section id="platforms" class="scroll-mt-6 bg-panel py-12 lg:py-16">
+  <div class="mx-auto w-full max-w-page px-gutter lg:px-gutter-lg">
+    <div class="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-6">
+        <h2 class="max-w-[15ch] text-balance text-[38px] font-bold leading-[1.08] tracking-[-0.05em] lg:text-[52px]">
+          {dict.platforms.heading}
+        </h2>
+      </div>
+      <div class="lg:col-span-6">
+        <p class="max-w-[58ch] text-pretty text-[16px] leading-[1.7] text-muted lg:text-[17px]">
+          {dict.platforms.body}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="marquee group mt-8 overflow-hidden py-1 lg:mt-10"
+    tabindex="0"
+    role="region"
+    aria-label={dict.platforms.regionAriaLabel}
+  >
+    {/* Marquee with prefers-reduced-motion support -->
+    CSS var(--duration) is set based on media query; "0s" disables animation. */}
+    <div
+      class="marquee-track flex w-max items-center overflow-hidden"
+      style={{ animation: "marquee 25s linear infinite" }}
+    >
+      <div class="flex shrink-0 items-center gap-3.5 pe-10">
+        {dict.platforms.items.map((platform) => (
+          <div class="flex shrink-0 items-center gap-3.5 pe-10">
+            <span
+              dir="ltr"
+              class="inline-flex size-14 shrink-0 items-center justify-center rounded-card border border-line bg-paper shadow-panel"
+            >
+              <img
+                src={platform.logo}
+                alt=""
+                width="28"
+                height="28"
+                class="h-7 w-7 object-contain"
+                loading="lazy"
+              />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span
+                dir="ltr"
+                class="w-fit whitespace-nowrap text-[18px] font-bold leading-none tracking-[-0.02em] text-surface-foreground"
+              >
+                {platform.name}
+              </span>
+              <span class="inline-flex w-fit whitespace-nowrap rounded-pill border border-kept-line bg-kept-bg px-2 py-0.5 text-[12px] font-semibold leading-tight text-kept">
+                {platform.status}
+              </span>
+            </span>
+          </div>
+        ))}
+      </div>
+      <div class="flex shrink-0 items-center gap-3.5 pe-10">
+        {dict.platforms.items.map((platform) => (
+          <div class="flex shrink-0 items-center gap-3.5 pe-10">
+            <span
+              dir="ltr"
+              class="inline-flex size-14 shrink-0 items-center justify-center rounded-card border border-line bg-paper shadow-panel"
+            >
+              <img
+                src={platform.logo}
+                alt=""
+                width="28"
+                height="28"
+                class="h-7 w-7 object-contain"
+                loading="lazy"
+              />
+            </span>
+            <span class="flex flex-col gap-1">
+              <span
+                dir="ltr"
+                class="w-fit whitespace-nowrap text-[18px] font-bold leading-none tracking-[-0.02em] text-surface-foreground"
+              >
+                {platform.name}
+              </span>
+              <span class="inline-flex w-fit whitespace-nowrap rounded-pill border border-kept-line bg-kept-bg px-2 py-0.5 text-[12px] font-semibold leading-tight text-kept">
+                {platform.status}
+              </span>
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

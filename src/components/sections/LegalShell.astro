@@ -1,0 +1,98 @@
+---
+import { getDictionary, getLocaleFromPath, getLocalizedPath, type Locale } from "../../i18n";
+
+export interface TocItem {
+  readonly id: string;
+  readonly label: string;
+}
+
+interface Props {
+  readonly title: string;
+  readonly intro: string;
+  readonly toc: readonly TocItem[];
+  readonly locale?: Locale;
+}
+
+const { title, intro, toc, locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+const homeHref = getLocalizedPath(locale, "/");
+const isAr = locale === "ar";
+---
+
+<div class="bg-surface">
+  <section class="mx-auto w-full max-w-page px-gutter pb-10 pt-8 lg:px-gutter-lg lg:pb-14 lg:pt-12">
+    <nav aria-label={dict.common.breadcrumbAriaLabel} class="mb-6">
+      <ol class="flex flex-wrap items-center gap-2 text-[13px] font-medium text-muted">
+        <li>
+          <a href={homeHref} class="transition-colors hover:text-primary">{dict.common.home}</a>
+        </li>
+        <li aria-hidden="true" class="text-faint">/</li>
+        <li>
+          <span aria-current="page" class="text-surface-foreground">{title}</span>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-7">
+        <h1
+          class:list={[
+            "font-bold",
+            isAr
+              ? "text-[46px] leading-[1.15] lg:text-[78px]"
+              : "text-[54px] leading-[0.9] tracking-[-0.055em] lg:text-[106px]",
+          ]}
+        >
+          {title}
+        </h1>
+        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+          <span class="rounded-pill bg-primary-soft px-3 py-1.5 font-mono text-[13px] font-medium text-primary">
+            {dict.common.effectiveLabel}: {dict.meta.legalEffectiveDate}
+          </span>
+        </div>
+      </div>
+      <div class="lg:col-span-5 lg:pt-4">
+        <p
+          class:list={[
+            "font-hand text-primary",
+            isAr ? "text-[24px] font-bold leading-snug lg:text-[28px]" : "-rotate-1 text-[30px] leading-none lg:text-[36px]",
+          ]}
+        >
+          {dict.common.legalHandNote}
+        </p>
+        <p class="mt-3 max-w-[46ch] text-pretty text-[18px] leading-[1.65] text-surface-foreground lg:text-[20px]">
+          {intro}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-page px-gutter pb-16 lg:px-gutter-lg lg:pb-24">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+      <aside class="lg:col-span-3">
+        <div class="lg:sticky lg:top-8">
+          <p class="text-[14px] font-bold text-muted">{dict.common.onThisPage}</p>
+          <nav class="mt-4 flex flex-col gap-2.5" aria-label={dict.common.onThisPage}>
+            {
+              toc.map((item) => (
+                <a
+                  href={`#${item.id}`}
+                  class="text-[15px] font-medium leading-snug text-muted transition-colors hover:text-primary"
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+      </aside>
+
+      <div class="min-w-0 lg:col-span-9">
+        <div class="flex max-w-[820px] flex-col gap-12">
+          <slot />
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

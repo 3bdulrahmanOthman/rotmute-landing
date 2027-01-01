@@ -1,0 +1,84 @@
+/*
+ * Rot Mute design tokens — the single source of truth.
+ *
+ * Colours, type, radii and shadows are carried over from the shipped
+ * extension theme (theme.css in the canvas export). Layout values keep the
+ * marketing page on the same rhythm as the popup and sidebar surfaces.
+ */
+@theme {
+  /* Type: the extension's shipped families and weights, paired with IBM Plex Sans Arabic. */
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", "PingFang SC", "Microsoft YaHei", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-hand: "Caveat", "IBM Plex Sans Arabic", "Segoe Print", cursive;
+  --font-mono: "Spline Sans Mono", "IBM Plex Sans Arabic", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand violet, mapped from the extension's popup primary and its ramp. */
+  --color-primary: #5b32e8;
+  --color-primary-strong: #4b21c4;
+  --color-primary-deep: #371ca8;
+  --color-primary-soft: #ede9fe;
+  --color-primary-foreground: #ffffff;
+
+  /* Paper, ink, and secondary copy from the extension's light theme. */
+  --color-surface: #faf8ff;
+  --color-surface-foreground: #1e1a34;
+  --color-panel: #f3f0fc;
+  --color-panel-strong: #ede9fe;
+  --color-paper: #ffffff;
+  --color-muted: #6b6485;
+  --color-faint: #9b95b7;
+  --color-line: #e6e2f2;
+  --color-line-strong: #d9d4ea;
+
+  /* Dark stage from the extension's dark theme. */
+  --color-dark: #141126;
+  --color-dark-panel: #1c173b;
+  --color-dark-line: #31275c;
+  --color-dark-foreground: #f5f3ff;
+  --color-dark-muted: #c4c0dc;
+  --color-lilac: #d8b4fe;
+
+  /* Decision grammar: status colours are reserved for real decisions. */
+  --color-kept: #15803d;
+  --color-kept-bg: #dcfce7;
+  --color-kept-line: #bbf7d0;
+  --color-reduced: #b45309;
+  --color-reduced-bg: #fef3c7;
+  --color-reduced-line: #fde68a;
+  --color-hidden: #b91c1c;
+  --color-hidden-bg: #fee2e2;
+  --color-hidden-line: #fecaca;
+  --color-info: #2563eb;
+  --color-info-bg: #dbeafe;
+  --color-blur: #4338ca;
+  --color-blur-bg: #e0e7ff;
+
+  /* Mascot banner inside the popup mockup. */
+  --color-banner-line: #ece6fc;
+  --color-banner-from: #efe8ff;
+  --color-banner-via: #f5f1ff;
+  --color-banner-to: #faf8ff;
+  --color-banner-star: #9a75ff;
+  --color-banner-star-soft: #b79bfd;
+  --color-banner-ink: #4b23d6;
+  --color-banner-muted: #5a5477;
+  --color-banner-chip-line: #e6def9;
+
+  /* Radii from the popup and sidebar surfaces. */
+  --radius-field: 8px;
+  --radius-card: 16px;
+  --radius-poster: 20px;
+  --radius-tile: 24px;
+  --radius-pill: 999px;
+
+  --shadow-panel: 0 2px 8px rgba(68, 43, 150, 0.06);
+  --shadow-pop: 0 12px 32px rgba(30, 16, 70, 0.16);
+  --shadow-poster: 10px 12px 0 rgba(20, 17, 38, 0.22);
+
+  /* Layout rhythm used across the marketing page. */
+  --container-page: 1440px;
+  --spacing-gutter: 1.25rem;
+  --spacing-gutter-lg: 2rem;
+  --spacing-section: 4rem;
+  --spacing-section-lg: 6rem;
+}

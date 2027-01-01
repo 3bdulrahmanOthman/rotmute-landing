@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@plugin "@iconify/tailwind4";
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-surface);
+    color: var(--color-surface-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Arabic typography tuning: comfortable glyph height, clean joining (no negative tracking). */
+  :lang(ar) {
+    --font-sans: "IBM Plex Sans Arabic", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-hand: "IBM Plex Sans Arabic", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Spline Sans Mono", "IBM Plex Sans Arabic", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  :lang(ar) body {
+    line-height: 1.75;
+  }
+
+  :lang(ar) h1,
+  :lang(ar) h2,
+  :lang(ar) h3,
+  :lang(ar) h4,
+  :lang(ar) p,
+  :lang(ar) span,
+  :lang(ar) a,
+  :lang(ar) button,
+  :lang(ar) li,
+  :lang(ar) th,
+  :lang(ar) td {
+    letter-spacing: normal;
+  }
+
+  :lang(ar) h1,
+  :lang(ar) h2 {
+    line-height: 1.18;
+  }
+
+  :lang(ar) .font-hand {
+    font-style: normal;
+    line-height: 1.25;
+  }
+
+  /* Preserve original Latin wordmark tracking inside explicit LTR display blocks. */
+  [dir="ltr"] .wordmark-base,
+  [dir="ltr"] .wordmark-reveal,
+  [dir="ltr"].display-wordmark {
+    letter-spacing: -0.065em;
+    line-height: 0.8;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Supported-platforms scroller (LTR and RTL). */
+@keyframes rm-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rm-marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+
+.marquee-track {
+  animation: rm-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+[dir="rtl"] .marquee-track {
+  animation-name: rm-marquee-rtl;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .marquee {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* Mascot banner used in the popup mockup and the hero card. */
+.calm-banner {
+  border-color: var(--color-banner-line);
+  background: linear-gradient(135deg, var(--color-banner-from) 0%, var(--color-banner-via) 55%, var(--color-banner-to) 100%);
+}
+
+/* Oversized footer wordmark: quiet outline by default, lilac fill near the pointer. */
+.wordmark-base {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(245, 243, 255, 0.3);
+}
+
+.wordmark-reveal {
+  color: var(--color-lilac);
+  -webkit-text-stroke: 1.5px rgba(250, 248, 255, 0.85);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  -webkit-mask-image: radial-gradient(
+    circle 190px at var(--wm-x, 50%) var(--wm-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 46%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    circle 190px at var(--wm-x, 50%) var(--wm-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 46%,
+    transparent 78%
+  );
+}
+
+.wordmark[data-active="true"] .wordmark-reveal {
+  opacity: 1;
+}
+
+.wordmark[data-reduced="true"] .wordmark-reveal {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@media (hover: hover) {
+  .wordmark[data-reduced="true"]:hover .wordmark-reveal {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .wordmark-base {
+    -webkit-text-stroke-color: rgba(245, 243, 255, 0.46);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-reveal {
+    transition: none;
+  }
+}
+
+/* Gentle floating motion for Hero mascot action chips. */
+@keyframes rm-hero-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--float-rot, 0deg));
+  }
+  50% {
+    transform: translateY(var(--float-dist, -10px)) rotate(calc(var(--float-rot, 0deg) * -0.4));
+  }
+}
+
+.hero-float {
+  animation: rm-hero-float var(--float-dur, 4.8s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float {
+    animation: none !important;
+    transform: rotate(var(--float-rot, 0deg)) !important;
+    will-change: auto;
+  }
+}

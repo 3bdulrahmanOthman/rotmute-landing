@@ -1,0 +1,34 @@
+{
+  "name": "rot-mute-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 3000",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/caveat": "^6.0.1",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+    "@fontsource/plus-jakarta-sans": "^6.0.1",
+    "@fontsource/spline-sans-mono": "^6.0.1",
+    "@iconify-json/lucide": "^1.2.170",
+    "@iconify/tailwind4": "^1.2.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

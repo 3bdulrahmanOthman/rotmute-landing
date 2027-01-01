@@ -1,0 +1,204 @@
+---
+import { getDictionary, getLocaleFromPath, type Locale } from "../../i18n";
+import InstallButtons from "../ui/InstallButtons.astro";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const { locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+const isAr = locale === "ar";
+
+const actionChips = [
+  {
+    id: "keep",
+    label: isAr ? "إبقاء" : "Keep",
+    icon: "icon-[lucide--shield-check]",
+    chipClass: "border-kept-line bg-paper text-surface-foreground",
+    iconWrapClass: "bg-kept-bg text-kept",
+    posClass: "top-[6%] start-[4%] sm:top-[8%] sm:start-[2%]",
+    style: "--float-rot: -4deg; --float-dist: -11px; --float-dur: 5.2s; --float-delay: 0s;",
+  },
+  {
+    id: "boost",
+    label: isAr ? "تعزيز" : "Boost",
+    icon: "icon-[lucide--zap]",
+    chipClass: "border-white/35 bg-dark text-paper",
+    iconWrapClass: "bg-primary text-lilac",
+    posClass: "top-[2%] end-[6%] sm:top-[6%] sm:end-[2%]",
+    style: "--float-rot: 3.5deg; --float-dist: -13px; --float-dur: 4.6s; --float-delay: 0.7s;",
+  },
+  {
+    id: "reduce",
+    label: isAr ? "تقليل" : "Reduce",
+    icon: "icon-[lucide--trending-down]",
+    chipClass: "border-reduced-line bg-paper text-surface-foreground",
+    iconWrapClass: "bg-reduced-bg text-reduced",
+    posClass: "top-[42%] -start-[2%] sm:top-[44%] sm:-start-[6%]",
+    style: "--float-rot: -3deg; --float-dist: -9px; --float-dur: 5.6s; --float-delay: 1.3s;",
+  },
+  {
+    id: "blur",
+    label: isAr ? "تمويه" : "Blur",
+    icon: "icon-[lucide--sparkles]",
+    chipClass: "border-blur-bg bg-paper text-surface-foreground",
+    iconWrapClass: "bg-blur-bg text-blur",
+    posClass: "bottom-[14%] -end-[1%] sm:bottom-[18%] sm:-end-[4%]",
+    style: "--float-rot: 4deg; --float-dist: -12px; --float-dur: 4.9s; --float-delay: 0.4s;",
+  },
+  {
+    id: "hide",
+    label: isAr ? "إخفاء" : "Hide",
+    icon: "icon-[lucide--eye-off]",
+    chipClass: "border-hidden-line bg-paper text-surface-foreground",
+    iconWrapClass: "bg-hidden-bg text-hidden",
+    posClass: "bottom-[3%] start-[16%] sm:bottom-[2%] sm:start-[12%]",
+    style: "--float-rot: -2.5deg; --float-dist: -8px; --float-dur: 5.4s; --float-delay: 1.8s;",
+  },
+] as const;
+---
+
+<section class="relative overflow-hidden bg-primary text-primary-foreground">
+  <div class="mx-auto w-full max-w-page px-gutter pb-16 pt-6 lg:px-gutter-lg lg:pb-24 lg:pt-10">
+    <div class="grid gap-12 lg:min-h-[620px] lg:grid-cols-12 lg:items-center lg:gap-8">
+      <div class="relative z-10 lg:col-span-6">
+        <p
+          class="inline-flex items-center gap-2.5 font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-primary-foreground/80"
+        >
+          <span class="inline-flex size-2 rounded-pill bg-lilac" aria-hidden="true"></span>
+          {dict.hero.eyebrow}
+        </p>
+        <h1
+          class:list={[
+            "mt-5 font-bold lg:mt-7",
+            isAr
+              ? "text-[clamp(3.2rem,14vw,4.75rem)] leading-[1.08] lg:text-[clamp(5.2rem,8.5vw,8rem)]"
+              : "text-[clamp(3.6rem,18.5vw,5.25rem)] uppercase leading-[0.82] tracking-[-0.075em] lg:text-[clamp(6.5rem,11vw,10.5rem)] [word-spacing:0.06em]",
+          ]}
+        >
+          {dict.hero.titleLine1}<br />{dict.hero.titleLine2}
+        </h1>
+        <p class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 lg:mt-6">
+          <span
+            class:list={[
+              "font-hand font-bold text-lilac",
+              isAr ? "text-[26px] leading-snug lg:text-[34px]" : "-rotate-2 text-[30px] leading-none lg:text-[44px]",
+            ]}
+          >
+            {dict.hero.handNote}
+          </span>
+          <span
+            class="icon-[lucide--arrow-down] size-8 -rotate-12 shrink-0 text-lilac lg:size-9 rtl:rotate-12"
+            aria-hidden="true"
+          ></span>
+        </p>
+        <p
+          class="mt-7 max-w-[48ch] text-pretty text-[18px] font-medium leading-[1.6] text-primary-foreground/90 lg:mt-8 lg:text-[20px]"
+        >
+          {dict.hero.body}
+        </p>
+        <div class="mt-7 flex flex-col items-start gap-4 lg:mt-9">
+          <InstallButtons
+            locale={locale}
+            tone="paper"
+            class="w-full flex-col sm:flex-row lg:w-auto"
+            buttonClass="w-full sm:w-auto"
+          />
+          <ul
+            class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-primary-foreground/75"
+          >
+            {
+              dict.hero.trustPoints.map((point) => (
+                <li class="inline-flex items-center gap-1.5">
+                  <span class="icon-[lucide--shield-check] size-3.5 text-lilac" aria-hidden="true"></span>
+                  {point}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="relative lg:col-span-6">
+        <div
+          class="relative mx-auto flex aspect-[1/0.92] w-full max-w-145 items-center justify-center lg:max-w-none"
+        >
+          {/* Soft radial glow behind the mascot so it lifts cleanly off the violet stage */}
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute left-1/2 top-1/2 size-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style="background: radial-gradient(circle, rgba(216,180,254,0.34) 0%, rgba(154,117,255,0.14) 44%, transparent 72%);"
+          ></div>
+
+          {/* Display the mascot with art direction for fast LCP */}
+          <picture>
+            {/* Mobile: portrait crop using the existing mascot.webp */}
+            <source
+              media="(max-width: 767px)"
+              srcset="/assets/brand/mascot.webp 800w"
+              sizes="100vw"
+              type="image/webp"
+            />
+            <source
+              media="(max-width: 767px)"
+              srcset="/assets/brand/mascot.webp 800w"
+              sizes="100vw"
+              type="image/avif"
+            />
+
+            {/* Desktop: landscape crop using the existing mascot.webp */}
+            <source
+              srcset="/assets/brand/mascot.webp 1200w"
+              sizes="(max-width: 1200px) 100vw, 1200px"
+              type="image/webp"
+            />
+            <source
+              srcset="/assets/brand/mascot.webp 1200w"
+              sizes="(max-width: 1200px) 100vw, 1200px"
+              type="image/avif"
+            />
+
+            {/* Fallback — single contained image */}
+            <img
+              src="/assets/brand/mascot.webp"
+              alt={dict.hero.mascotAriaLabel}
+              width="1200"
+              height="600"
+              fetchpriority="high"
+              class="h-full w-full object-contain object-center translate-x-[16.666667%] scale-[1.0] drop-shadow-[0_32px_60px_rgba(20,10,50,0.42)] sm:scale-[1.04] lg:scale-[1.08]"
+            />
+          </picture>
+
+          {/* Floating vector action chips */}
+          {
+            actionChips.map((chip) => (
+              <div
+                aria-hidden="true"
+                class:list={[
+                  "hero-float pointer-events-none absolute z-20 inline-flex items-center gap-2 rounded-pill border py-1.5 pe-3.5 ps-1.5 shadow-pop",
+                  chip.chipClass,
+                  chip.posClass,
+                ]}
+                style={chip.style}
+              >
+                <span
+                  class:list={[
+                    "inline-flex size-7 shrink-0 items-center justify-center rounded-pill",
+                    chip.iconWrapClass,
+                  ]}
+                >
+                  <span class:list={[chip.icon, "size-4"]} aria-hidden="true"></span>
+                </span>
+                <span class="font-mono text-[12px] font-bold tracking-[0.02em] sm:text-[13px]">
+                  {chip.label}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

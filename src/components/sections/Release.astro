@@ -1,0 +1,101 @@
+---
+import { getDictionary, getLocaleFromPath, type Locale } from "../../i18n";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const { locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+const rel = dict.release;
+const isAr = locale === "ar";
+---
+
+<section class="bg-surface px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
+  <div class="mx-auto w-full max-w-page">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-6">
+        <h2 class="max-w-[14ch] text-balance text-[48px] font-bold leading-[1.06] tracking-[-0.055em] lg:text-[72px]">
+          {rel.heading}
+        </h2>
+      </div>
+      <div class="lg:col-span-6">
+        <p class="max-w-[52ch] text-pretty text-[17px] leading-[1.7] text-muted lg:text-end lg:text-[18px]">
+          {rel.body}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-7">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="text-[24px] font-bold tracking-[-0.025em] lg:text-[28px]">{rel.whatYouGet}</h3>
+          <span
+            class:list={[
+              "font-hand font-bold text-kept",
+              isAr ? "text-[20px] leading-snug lg:text-[22px]" : "-rotate-2 text-[26px] leading-none lg:text-[30px]",
+            ]}
+          >
+            {rel.whatYouGetNote}
+          </span>
+        </div>
+        <ul class="mt-5 flex flex-col">
+          {
+            rel.features.map((item) => (
+              <li class="flex items-start gap-3 border-t border-line py-4 last:border-b">
+                <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-pill bg-kept-bg text-kept">
+                  <span class="icon-[lucide--check] size-4" aria-hidden="true" />
+                </span>
+                <span class="text-[16px] leading-[1.65] lg:text-[17px]">{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="text-[24px] font-bold tracking-[-0.025em] lg:text-[28px]">{rel.quietDetails}</h3>
+          <span
+            class:list={[
+              "font-hand font-bold text-primary",
+              isAr ? "text-[20px] leading-snug lg:text-[22px]" : "rotate-1 text-[26px] leading-none lg:text-[30px]",
+            ]}
+          >
+            {rel.quietDetailsNote}
+          </span>
+        </div>
+        <ul class="mt-5 flex flex-col">
+          {
+            rel.quietItems.map((item) => (
+              <li class="flex items-start gap-3 border-t border-line py-4 last:border-b">
+                <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-pill bg-primary-soft text-primary">
+                  <span class="icon-[lucide--shield-check] size-4" aria-hidden="true" />
+                </span>
+                <span class="text-[16px] leading-[1.65] text-muted lg:text-[17px]">{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <a
+            href="#how-it-works"
+            class="inline-flex items-center gap-1.5 text-[15px] font-bold text-primary hover:text-primary-strong"
+          >
+            {rel.linkHowItWorks}
+            <span class="icon-[lucide--arrow-right] size-4 rtl:-scale-x-100" aria-hidden="true"></span>
+          </a>
+          <a
+            href="#platforms"
+            class="inline-flex items-center gap-1.5 text-[15px] font-bold text-primary hover:text-primary-strong"
+          >
+            {rel.linkPlatforms}
+            <span class="icon-[lucide--arrow-right] size-4 rtl:-scale-x-100" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

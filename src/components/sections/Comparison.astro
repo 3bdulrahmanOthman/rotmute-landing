@@ -1,0 +1,126 @@
+---
+import { getDictionary, getLocaleFromPath, type Locale } from "../../i18n";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const { locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+const cmp = dict.comparison;
+const isAr = locale === "ar";
+---
+
+<section id="compare" class="scroll-mt-6 bg-panel px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
+  <div class="mx-auto w-full max-w-page">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-8">
+        <h2
+          class:list={[
+            "font-bold",
+            isAr
+              ? "text-[42px] leading-[1.12] lg:text-[76px]"
+              : "text-[44px] leading-[0.88] tracking-[-0.06em] lg:text-[104px]",
+          ]}
+        >
+          <span class="block whitespace-nowrap">{cmp.headingLine1}</span>
+          <span class="block whitespace-nowrap">{cmp.headingLine2}</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-4 lg:pb-2">
+        <p
+          class:list={[
+            "font-hand font-bold text-primary",
+            isAr ? "text-[28px] leading-snug lg:text-[34px]" : "-rotate-2 text-[34px] leading-none lg:text-[40px]",
+          ]}
+        >
+          {cmp.handNote}
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-7 max-w-[76ch] text-pretty text-[17px] leading-[1.7] text-muted lg:mt-9 lg:text-[19px]">
+      {cmp.body}
+    </p>
+
+    <div class="mt-10 hidden lg:mt-12 lg:block">
+      <table class="w-full border-collapse border-t-2 border-surface-foreground text-start">
+        <caption class="sr-only">{cmp.caption}</caption>
+        <thead>
+          <tr class="border-b-2 border-surface-foreground">
+            <th
+              scope="col"
+              class="w-[22%] px-5 py-4 text-[13px] font-bold uppercase tracking-[0.06em] text-muted lg:px-6"
+            >
+              {cmp.colQuestion}
+            </th>
+            <th
+              scope="col"
+              class="w-[23%] px-5 py-4 text-[13px] font-bold uppercase tracking-[0.06em] text-muted lg:px-6"
+            >
+              {cmp.colBlockers}
+            </th>
+            <th
+              scope="col"
+              class="w-[22%] px-5 py-4 text-[13px] font-bold uppercase tracking-[0.06em] text-muted lg:px-6"
+            >
+              {cmp.colDiy}
+            </th>
+            <th
+              scope="col"
+              class="w-[33%] bg-primary-soft px-5 py-4 text-[13px] font-bold uppercase tracking-[0.06em] text-primary lg:px-6"
+            >
+              {cmp.colRotMute}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            cmp.rows.map((row) => (
+              <tr class="border-b border-line align-top last:border-b-0">
+                <th
+                  scope="row"
+                  class="px-5 py-5 text-[17px] font-bold leading-snug tracking-[-0.015em] text-surface-foreground lg:px-6 lg:text-[18px]"
+                >
+                  {row.label}
+                </th>
+                <td class="px-5 py-5 text-[15px] leading-[1.6] text-muted lg:px-6 lg:text-[16px]">{row.blockers}</td>
+                <td class="px-5 py-5 text-[15px] leading-[1.6] text-muted lg:px-6 lg:text-[16px]">{row.diy}</td>
+                <td class="bg-primary-soft/60 px-5 py-5 text-[15px] font-medium leading-[1.6] text-surface-foreground lg:px-6 lg:text-[16px]">
+                  {row.rotMute}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-10 flex flex-col lg:hidden">
+      {
+        cmp.rows.map((row) => (
+          <div class="border-t border-line-strong py-5 last:border-b last:border-line-strong">
+            <h3 class="text-[19px] font-bold leading-tight tracking-[-0.015em]">{row.label}</h3>
+            <div class="mt-3">
+              <p class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-primary">
+                {cmp.colRotMute}
+              </p>
+              <p class="mt-1 text-[16px] font-medium leading-[1.6]">{row.rotMute}</p>
+            </div>
+            <div class="mt-3 flex flex-col gap-2 text-[15px] leading-relaxed text-muted">
+              <p>
+                <span class="font-semibold text-surface-foreground">{cmp.mobileBlockersLabel} </span>
+                {row.blockers}
+              </p>
+              <p>
+                <span class="font-semibold text-surface-foreground">{cmp.mobileDiyLabel} </span>
+                {row.diy}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

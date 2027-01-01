@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import JsonLd from "../components/seo/JsonLd.astro";
+import {
+  buildFaqPageSchema,
+  buildSoftwareApplicationSchema,
+  buildWebSiteSchema,
+  type JsonLdSchema,
+} from "../components/seo/jsonld";
+import Comparison from "../components/sections/Comparison.astro";
+import Faq from "../components/sections/Faq.astro";
+import FinalCta from "../components/sections/FinalCta.astro";
+import Hero from "../components/sections/Hero.astro";
+import HowItWorks from "../components/sections/HowItWorks.astro";
+import PlatformScroller from "../components/sections/PlatformScroller.astro";
+import Release from "../components/sections/Release.astro";
+import UseCases from "../components/sections/UseCases.astro";
+import { getDictionary, type Locale } from "../i18n";
+
+const locale: Locale = "en";
+const dict = getDictionary(locale);
+const site = Astro.site ?? new URL("https://rotmute.example");
+
+const structuredData: JsonLdSchema[] = [
+  buildWebSiteSchema(site, locale),
+  buildSoftwareApplicationSchema(site, dict.release.features, locale),
+  buildFaqPageSchema(site, dict.faq.entries, locale),
+];
+---
+
+<BaseLayout
+  title={dict.meta.home.title}
+  description={dict.meta.home.description}
+  headerVariant="home"
+  locale={locale}
+>
+  <JsonLd slot="jsonld" schema={structuredData} />
+  <Hero locale={locale} />
+  <PlatformScroller locale={locale} />
+  <HowItWorks locale={locale} />
+  <UseCases locale={locale} />
+  <Comparison locale={locale} />
+  <Release locale={locale} />
+  <Faq locale={locale} />
+  <FinalCta locale={locale} />
+</BaseLayout>

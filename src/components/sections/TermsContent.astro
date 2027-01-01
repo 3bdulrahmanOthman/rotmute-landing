@@ -1,0 +1,83 @@
+---
+import { SITE_EMAIL } from "../../data/site";
+import { getDictionary, type Locale } from "../../i18n";
+import LegalSection from "./LegalSection.astro";
+import LegalShell from "./LegalShell.astro";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = getDictionary(locale);
+const t = dict.terms;
+const s = t.sections;
+---
+
+<LegalShell title={t.pageTitle} intro={t.intro} toc={t.toc} locale={locale}>
+  <LegalSection id="acceptance" title={s.acceptance.title}>
+    <p>{s.acceptance.p1}</p>
+    <p>{s.acceptance.p2}</p>
+  </LegalSection>
+
+  <LegalSection id="what-it-is" title={s.whatItIs.title}>
+    <p>{s.whatItIs.p1}</p>
+    <p>{s.whatItIs.p2}</p>
+  </LegalSection>
+
+  <LegalSection id="acceptable-use" title={s.acceptableUse.title}>
+    <p>{s.acceptableUse.intro}</p>
+    <ul class="flex list-disc flex-col gap-2 ps-5 marker:text-primary">
+      {s.acceptableUse.items.map((item) => <li>{item}</li>)}
+    </ul>
+    <p>{s.acceptableUse.outro}</p>
+  </LegalSection>
+
+  <LegalSection id="browsers-platforms" title={s.browsersPlatforms.title}>
+    <p>{s.browsersPlatforms.p1}</p>
+    <p>{s.browsersPlatforms.p2}</p>
+  </LegalSection>
+
+  <LegalSection id="your-data" title={s.yourData.title}>
+    <p>{s.yourData.p1}</p>
+    <p>{s.yourData.p2}</p>
+  </LegalSection>
+
+  <LegalSection id="disclaimers" title={s.disclaimers.title}>
+    <p>{s.disclaimers.p1}</p>
+    <p>{s.disclaimers.p2}</p>
+    <p>{s.disclaimers.p3}</p>
+  </LegalSection>
+
+  <LegalSection id="liability" title={s.liability.title}>
+    <p>{s.liability.p1}</p>
+    <p>{s.liability.p2}</p>
+    <p>{s.liability.p3}</p>
+  </LegalSection>
+
+  <LegalSection id="changes" title={s.changes.title}>
+    <p>
+      {s.changes.p1Before} <strong class="font-semibold">{dict.meta.legalEffectiveDate}</strong>
+      {s.changes.p1After}
+    </p>
+    <p>{s.changes.p2}</p>
+  </LegalSection>
+
+  <LegalSection id="governing-law" title={s.governingLaw.title}>
+    <p>{s.governingLaw.p1}</p>
+  </LegalSection>
+
+  <LegalSection id="contact" title={s.contact.title}>
+    <p>
+      {s.contact.p1Before}{" "}
+      <a
+        href={`mailto:${SITE_EMAIL}`}
+        dir="ltr"
+        class="inline-block font-semibold text-primary underline decoration-primary/30 underline-offset-2 hover:decoration-primary"
+      >
+        {SITE_EMAIL}
+      </a>
+      {s.contact.p1After}
+    </p>
+  </LegalSection>
+</LegalShell>

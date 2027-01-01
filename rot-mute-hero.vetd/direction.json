@@ -1,0 +1,101 @@
+{
+	"version": 1,
+	"mode": "page",
+	"input": {
+		"sector": "saas",
+		"brief": "Rot Mute browser extension - mute unwanted feed posts with rules",
+		"tone": null,
+		"have": [],
+		"keep": [],
+		"avoid": [],
+		"sections": [
+			"showcase",
+			"features",
+			"how-it-works",
+			"testimonial",
+			"pricing",
+			"faq",
+			"cta",
+			"footer"
+		]
+	},
+	"seed": 555942322,
+	"at": "2026-12-30T09:43:23.921Z",
+	"options": [
+		"editorial-report",
+		"colour-chapters",
+		"dense-tiles"
+	],
+	"choice": {
+		"directionId": "dense-tiles",
+		"heroId": "two-by-two-board",
+		"typeId": "albert-sans-semibold",
+		"paletteId": "lunar-grey-bronze",
+		"sections": [
+			{
+				"role": "showcase",
+				"id": "showcase-rows-as-a-board"
+			},
+			{
+				"role": "features",
+				"id": "features-staggered-fragment-cells"
+			},
+			{
+				"role": "how-it-works",
+				"id": "how-it-works-one-card-four-fields"
+			},
+			{
+				"role": "testimonial",
+				"id": "testimonial-name-block-quote-block"
+			},
+			{
+				"role": "pricing",
+				"id": "pricing-large-typographic-table"
+			},
+			{
+				"role": "faq",
+				"id": "faq-question-index-answer-pane"
+			},
+			{
+				"role": "cta",
+				"id": "cta-action-tile-row"
+			},
+			{
+				"role": "footer",
+				"id": "footer-mark-built-from-shapes"
+			}
+		]
+	},
+	"allow": [],
+	"intent": {
+		"stated": {},
+		"questions": [
+			{
+				"id": "direction",
+				"question": "Which of these looks closest to what you want?",
+				"header": "Look",
+				"options": [
+					{
+						"value": "editorial-report",
+						"label": "The printed annual",
+						"description": "Lay the page out like a well-designed printed report or magazine feature: a masthead image, a tight oversized title, text held to a strict column line, and colour used in solid blocks the way a two-colour print job would. It gives weight and authority to subjects that are really about content: findings, a manifesto, a programme, a serious product. Composition: A fixed vertical axis at about 42% of the viewport width organises everything: headings begin on it, body columns hang from it, and the 0–42% zone holds small side notes, figures or stays empty. Masthead: a wide image band (photographic mosaic or a single crop) across the top 45% of the first screen; below it the title at 7–9vw starting on the axis, with a two-sentence standfirst at 20–24px."
+					},
+					{
+						"value": "colour-chapters",
+						"label": "Colour chapters",
+						"description": "Every section is a chapter with its own flat colour, floor to ceiling. The page reads like a set of posters hung in a row, held together by one typeface and one grid. Composition: Sections are full-bleed fields, each at least 90svh tall, butted directly against each other with no gap and no divider. Inside every field the same 12-column grid and the same margins apply, and each field holds one thing: a huge heading (8–12vw) with a small paragraph, or one photograph with a caption, or one list."
+					},
+					{
+						"value": "dense-tiles",
+						"label": "The well-kept board",
+						"description": "The whole page is a board of tiles fitted edge to edge with narrow gaps, like a tidy desk seen from above. Each tile is one thing: the name, a statement, a photograph, a number, a link, a short list. Composition: A 12-column grid with 8px gaps and 8–12px outer margins, filled completely, no empty cells. Tiles use only four sizes (for example 6×4, 6×2, 3×2, 3×4 in column × row units of about 90px)."
+					}
+				]
+			}
+		],
+		"answers": {
+			"direction": "dense-tiles"
+		}
+	},
+	"redraws": []
+}

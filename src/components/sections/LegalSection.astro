@@ -1,0 +1,15 @@
+---
+interface Props {
+  readonly id: string;
+  readonly title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-8">
+  <h2 class="text-[26px] font-bold leading-tight tracking-[-0.025em] lg:text-[30px]">{title}</h2>
+  <div class="mt-4 flex flex-col gap-4 text-[16px] leading-[1.75] text-surface-foreground">
+    <slot />
+  </div>
+</section>

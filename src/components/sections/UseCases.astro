@@ -1,0 +1,33 @@
+---
+import { getDictionary, getLocaleFromPath, type Locale } from "../../i18n";
+import UseCasesBento from "./UseCasesBento";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const { locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+const uc = dict.useCases;
+---
+
+<section class="bg-surface px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
+  <div class="mx-auto w-full max-w-page">
+    <div class="mb-10 flex flex-col gap-5 lg:mb-12 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+      <div class="max-w-[38ch]">
+        <h2 class="text-balance text-[44px] font-bold leading-[1.06] tracking-[-0.055em] lg:text-[58px]">
+          {uc.headingLine1} <span class="text-primary">{uc.headingLine2}</span>
+        </h2>
+        <p class="font-hand mt-3 -rotate-2 text-[28px] font-bold leading-none text-primary rtl:rotate-0">
+          {uc.handNote}
+        </p>
+      </div>
+      <p class="max-w-[46ch] text-pretty text-[17px] leading-[1.7] text-muted lg:text-[18px]">
+        {uc.body}
+      </p>
+    </div>
+
+    <UseCasesBento client:visible locale={locale} />
+  </div>
+</section>

@@ -1,0 +1,41 @@
+# Rot Mute
+
+> Rot Mute is a local-first browser extension for Chrome and Firefox that hides, reduces, or blurs feed posts you don't want — using rules you write. It is free to use and runs entirely in your browser profile.
+
+Rot Mute applies explicit, user-authored topic rules to supported social feeds and shows a reversible outcome for every decision: Kept, Reduced, Blurred, Hidden, or Not changed. Uncertain, unsupported, conflicting, or failed checks fail open and leave the item visible.
+
+## Key pages (English)
+
+- [Home](/): product overview, interactive preview, use cases, comparison with blockers, and FAQ.
+- [Privacy Policy](/privacy): what the extension stores locally, where it lives, and what it never does.
+- [Terms of Service](/terms): acceptable use, disclaimers, liability, and changes.
+
+## الصفحات الرئيسية (العربية / Arabic)
+
+- [الرئيسية](/ar): نظرة عامة على الإضافة، ومعاينة تفاعلية، وحالات استخدام، ومقارنة بأدوات الحجب، والأسئلة الشائعة.
+- [سياسة الخصوصية](/ar/privacy): ما تخزّنه الإضافة محلياً ومكانه وما لا تفعله أبداً.
+- [شروط الخدمة](/ar/terms): الاستخدام المقبول، وإخلاء المسؤولية، وحدود المسؤولية، والتعديلات.
+
+## Supported browsers and platforms
+
+- Browsers: Google Chrome and Mozilla Firefox on desktop (Manifest V3 builds).
+- Platforms: X, YouTube, Facebook, TikTok, Threads, LinkedIn, and Instagram.
+- Other sites: no rules run and Rot Mute leaves the page alone.
+
+## Features
+
+- Four modes: Balanced (default), Clean Feed, Review Mode, and Custom.
+- Smart Topic Rules with catalogue topics and exact custom phrases.
+- Actions: Keep (labelled Boost in the picker), Reduce, Blur, and Hide.
+- Plain-language reasons and one-click Restore for every hidden or reduced item.
+- Pause / Resume filtering from the popup; Clear All resets preferences and restores filtered posts while keeping Pause intact.
+- Platform controls including Shorts muting, clickbait blur, scroll pacing, and topic overrides.
+- Auto / Light / Dark themes, local data controls, and English + Arabic support (LTR / RTL).
+
+## Privacy model
+
+- No account, no telemetry, no network calls: feed items are evaluated in the browser and not sent to a server.
+- Confirmed rules, Pause state, and theme preference are stored in an IndexedDB database named rot-mute inside the browser profile; a pending Settings view is staged in browser session storage and deleted once read; session counters stay in memory only.
+- Chrome uses the sidePanel permission for its native Settings sidebar; Firefox uses sidebar_action and declares data_collection_permissions: none.
+- Rot Mute never posts, likes, comments, follows, shares, or messages on the user's behalf.
+- "Brain rot" is informal language; Rot Mute is not a medical device.

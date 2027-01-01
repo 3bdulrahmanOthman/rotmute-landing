@@ -1,0 +1,129 @@
+---
+import {
+  getAlternateLocale,
+  getAlternatePath,
+  getDictionary,
+  getLocaleFromPath,
+  getLocalizedPath,
+  LOCALE_STORAGE_KEY,
+  type Locale,
+} from "../../i18n";
+
+interface Props {
+  readonly variant?: "home" | "light";
+  readonly locale?: Locale;
+}
+
+const { variant = "home", locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+const isHome = variant === "home";
+const targetLocale = getAlternateLocale(locale);
+const toggleHref = getAlternatePath(Astro.url.pathname, targetLocale);
+const homeHref = getLocalizedPath(locale, "/");
+const installHref = getLocalizedPath(locale, "/#install");
+
+const headerClass = isHome
+  ? "relative z-40 bg-primary text-primary-foreground"
+  : "relative z-40 border-b border-line bg-surface text-surface-foreground";
+
+const ctaClass = isHome
+  ? "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-card bg-surface px-3 text-[13px] font-bold text-surface-foreground transition-colors hover:bg-primary-soft lg:h-11 lg:gap-2 lg:px-4 lg:text-[14px]"
+  : "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-card bg-primary px-3 text-[13px] font-bold text-primary-foreground transition-colors hover:bg-primary-strong lg:h-11 lg:gap-2 lg:px-4 lg:text-[14px]";
+
+const toggleClass = isHome
+  ? "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-card border border-primary-foreground/30 px-2.5 text-[13px] font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/15 lg:h-11 lg:px-3.5 lg:text-[14px]"
+  : "inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-card border border-line-strong bg-paper px-2.5 text-[13px] font-semibold text-surface-foreground transition-colors hover:border-primary hover:text-primary lg:h-11 lg:px-3.5 lg:text-[14px]";
+
+const navLinkClass = isHome
+  ? "shrink-0 whitespace-nowrap text-[15px] font-medium text-primary-foreground/75 transition-colors hover:text-primary-foreground"
+  : "shrink-0 whitespace-nowrap text-[15px] font-medium text-muted transition-colors hover:text-surface-foreground";
+---
+
+<header class={headerClass}>
+  <div class="mx-auto w-full max-w-page px-gutter lg:px-gutter-lg">
+    <div class="flex h-[68px] items-center justify-between gap-3 lg:h-[80px] lg:gap-4">
+      <a href={homeHref} dir="ltr" class="inline-flex shrink-0 items-center">
+        {
+          isHome ? (
+            <img
+              src="/assets/brand/wordmark-light.webp"
+              alt="Rot Mute"
+              width="320"
+              height="180"
+              class="h-[30px] w-auto lg:h-[34px]"
+            />
+          ) : (
+            <img
+              src="/assets/brand/logo-light.webp"
+              alt="Rot Mute"
+              width="339"
+              height="200"
+              class="h-[34px] w-auto lg:h-[40px]"
+            />
+          )
+        }
+      </a>
+
+      <nav class="hidden items-center gap-7 lg:flex" aria-label={dict.nav.primaryAriaLabel}>
+        {
+          dict.nav.links.map((item) => (
+            <a href={item.href} class={navLinkClass}>
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-2 lg:gap-3">
+        <a
+          href={toggleHref}
+          hreflang={targetLocale}
+          lang={targetLocale}
+          aria-label={dict.nav.toggleAriaLabel}
+          data-lang-toggle={targetLocale}
+          data-storage-key={LOCALE_STORAGE_KEY}
+          class={toggleClass}
+        >
+          <span class="icon-[lucide--globe] size-4 shrink-0" aria-hidden="true"></span>
+          <span>{dict.nav.toggleLabel}</span>
+        </a>
+
+        <a href={installHref} class={ctaClass}>
+          <span>{dict.nav.cta}</span>
+          <span class="icon-[lucide--arrow-up-right] size-4 shrink-0 rtl:-scale-x-100" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+
+    <nav
+      class="no-scrollbar -mx-gutter flex items-center gap-5 overflow-x-auto px-gutter pb-4 lg:hidden"
+      aria-label={dict.nav.sectionsAriaLabel}
+    >
+      {
+        dict.nav.links.map((item) => (
+          <a href={item.href} class={navLinkClass}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggles = document.querySelectorAll<HTMLAnchorElement>("[data-lang-toggle]");
+  toggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const targetLocale = toggle.dataset.langToggle;
+      const storageKey = toggle.dataset.storageKey ?? "rotmute-lang";
+      if (targetLocale === "en" || targetLocale === "ar") {
+        try {
+          window.localStorage.setItem(storageKey, targetLocale);
+        } catch (_err) {
+          // Ignore storage access errors.
+        }
+      }
+    });
+  });
+</script>

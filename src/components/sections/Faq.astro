@@ -1,0 +1,57 @@
+---
+import { SITE_EMAIL } from "../../data/site";
+import { getDictionary, getLocaleFromPath, type Locale } from "../../i18n";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const { locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+const faq = dict.faq;
+const isAr = locale === "ar";
+---
+
+<section id="faq" class="scroll-mt-6 bg-panel px-gutter py-section lg:px-gutter-lg lg:py-section-lg">
+  <div class="mx-auto grid w-full max-w-page gap-8 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-4">
+      <h2
+        class="max-w-[11ch] text-balance text-[44px] font-bold leading-[1.08] tracking-[-0.055em] lg:text-[58px]"
+      >
+        {faq.heading}
+      </h2>
+      <p class="mt-4 max-w-[30ch] text-pretty text-[17px] leading-[1.7] text-muted">{faq.body}</p>
+      <p
+        class:list={[
+          "font-hand mt-5 font-bold text-primary",
+          isAr ? "text-[24px] leading-snug" : "-rotate-2 text-[30px] leading-none",
+        ]}
+      >
+        {faq.handNote}
+      </p>
+      <p class="mt-6 max-w-[30ch] text-[15px] leading-relaxed text-muted">
+        {faq.contactPrefix}{" "}
+        <a
+          href={`mailto:${SITE_EMAIL}`}
+          dir="ltr"
+          class="inline-block font-mono text-[14px] font-medium text-primary hover:underline"
+        >
+          {SITE_EMAIL}
+        </a>{" "}
+        {faq.contactSuffix}
+      </p>
+    </div>
+
+    <div class="lg:col-span-8">
+      {
+        faq.entries.map((entry) => (
+          <div class="border-t border-line-strong py-5 last:border-b last:border-line-strong">
+            <h3 class="text-[19px] font-bold leading-snug tracking-[-0.015em] lg:text-[20px]">{entry.question}</h3>
+            <p class="mt-2 max-w-[68ch] text-[16px] leading-[1.75] text-surface-foreground">{entry.answer}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

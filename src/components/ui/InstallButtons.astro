@@ -1,0 +1,69 @@
+---
+import { STORE_LINKS } from "../../data/site";
+import { getDictionary, getLocaleFromPath, type Locale } from "../../i18n";
+
+interface Props {
+  readonly tone?: "primary" | "paper";
+  readonly class?: string;
+  readonly buttonClass?: string;
+  readonly locale?: Locale;
+}
+
+const { tone = "primary", class: className = "", buttonClass = "", locale: localeProp } = Astro.props;
+const locale = localeProp ?? getLocaleFromPath(Astro.url.pathname);
+const dict = getDictionary(locale);
+
+const TONE_STYLES = {
+  primary: "bg-primary text-primary-foreground hover:bg-primary-strong shadow-[4px_4px_0_rgba(20,17,38,0.18)]",
+  paper: "bg-surface text-surface-foreground hover:bg-primary-soft shadow-[5px_5px_0_rgba(20,17,38,0.34)]",
+} as const;
+
+const toneStyles = TONE_STYLES[tone];
+const base =
+  "inline-flex h-[58px] items-center justify-center gap-2.5 whitespace-nowrap rounded-card px-4 text-[15px] font-bold leading-none transition-colors lg:h-[62px] lg:px-5 lg:text-[16px]";
+---
+
+<div class:list={["flex items-stretch gap-4", className]}>
+  <a
+    href={STORE_LINKS.chrome}
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[base, toneStyles, buttonClass]}
+  >
+    <span
+      dir="ltr"
+      class="inline-flex size-8 shrink-0 items-center justify-center rounded-field bg-paper p-1 shadow-[0_0_0_1px_rgba(30,26,52,0.06)]"
+    >
+      <img
+        src="/assets/logos/chrome-web-store.svg"
+        alt=""
+        width="36"
+        height="31"
+        class="h-full w-full object-contain"
+        loading="lazy"
+      />
+    </span>
+    <span>{dict.common.addToChrome}</span>
+  </a>
+  <a
+    href={STORE_LINKS.firefox}
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[base, toneStyles, buttonClass]}
+  >
+    <span
+      dir="ltr"
+      class="inline-flex h-8 shrink-0 items-center justify-center rounded-field bg-paper px-1.5 shadow-[0_0_0_1px_rgba(30,26,52,0.06)]"
+    >
+      <img
+        src="/assets/logos/firefox-addons.svg"
+        alt=""
+        width="96"
+        height="22"
+        class="h-[22px] w-auto object-contain"
+        loading="lazy"
+      />
+    </span>
+    <span>{dict.common.addToFirefox}</span>
+  </a>
+</div>

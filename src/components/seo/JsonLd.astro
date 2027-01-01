@@ -1,0 +1,14 @@
+---
+import type { JsonLdSchema } from "./jsonld";
+
+interface Props {
+  readonly schema: JsonLdSchema | JsonLdSchema[];
+}
+
+const { schema } = Astro.props;
+const payloads: JsonLdSchema[] = Array.isArray(schema) ? schema : [schema];
+
+const serialize = (value: JsonLdSchema): string => JSON.stringify(value).replace(/</g, "\\u003c");
+---
+
+{payloads.map((payload) => <script type="application/ld+json" is:inline set:html={serialize(payload)} />)}
