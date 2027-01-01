@@ -23,3 +23,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# Vetta design documents - managed through Vetta workspace, not git
+/rot-mute-hero.vetd/
